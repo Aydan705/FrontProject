@@ -1,0 +1,188 @@
+/* Christ — Christmas Gift Shop by HasTech, adapted for this project */
+.hero-slider .hero-item {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: 280px 0;
+}
+
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .hero-slider .hero-item {
+    padding: 200px 0;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1200px) {
+  .hero-slider .hero-item {
+    padding: 200px 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-slider .hero-item {
+    padding: 200px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-slider .hero-item {
+    padding: 100px 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-slider .hero-item {
+    padding: 80px 0;
+  }
+}
+
+.hero-slider .hero-item .hero-content {
+  max-width: 950px;
+  padding: 0 30px;
+}
+
+.hero-slider .hero-item .hero-content .discount {
+  font-size: 50px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: capitalize;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-slider .hero-item .hero-content .discount {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-slider .hero-item .hero-content .discount {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-slider .hero-item .hero-content .discount {
+    font-size: 24px;
+  }
+}
+
+.hero-slider .hero-item .hero-content :is(h1, .sale-title) {
+  font-size: 100px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: capitalize;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-slider .hero-item .hero-content :is(h1, .sale-title) {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-slider .hero-item .hero-content :is(h1, .sale-title) {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-slider .hero-item .hero-content :is(h1, .sale-title) {
+    font-size: 36px;
+  }
+}
+
+.hero-slider .hero-item .hero-content p:not(.discount) {
+  font-size: 20px;
+  line-height: 32px;
+  color: #ffffff;
+  margin-bottom: 31px;
+}
+
+@media (max-width: 767px) {
+  .hero-slider .hero-item .hero-content p:not(.discount) {
+    font-size: 18px;
+    line-height: 28px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-slider .hero-item .hero-content p:not(.discount) {
+    font-size: 14px;
+    line-height: 24px;
+    margin-bottom: 20px;
+  }
+}
+
+.hero-slider .hero-item .hero-content a {
+  height: 48px;
+  border: 2px solid #ffffff;
+  line-height: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 10px 35px;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-radius: 10px;
+  transition: background 0.3s ease 0s, color 0.3s ease 0s, transform 1s ease 0s;
+}
+
+@media (max-width: 767px) {
+  .hero-slider .hero-item .hero-content a {
+    font-size: 10px;
+    height: 32px;
+    padding: 2px 20px;
+    border-radius: 5px;
+  }
+}
+
+.hero-slider .hero-item .hero-content a:hover {
+  color: #e11515;
+  background-color: #ffffff;
+}
+
+.hero-slider .dots {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .hero-slider .dots {
+    bottom: 15px;
+  }
+}
+
+.hero-slider .dots li {
+  display: inline-flex;
+  margin: 0 5px;
+  border: 1px solid #ffffff;
+  padding: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.hero-slider .dots li button {
+  border: none;
+  background-color: transparent;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: flex;
+  text-indent: -9999px;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.hero-slider .dots li:hover button, .hero-slider .dots li.active button {
+  background-color: #ffffff;
+}

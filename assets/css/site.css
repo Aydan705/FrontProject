@@ -153,6 +153,22 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
     text-align: center;
 }
 
+/* Home */
+.hero-slider, .testimonial-slider, #main-photo {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+}
+.hero-slider, .testimonial-slider { position: relative; overflow: hidden; text-align: center; }
+.hero-item:first-child { background-image: url("../img/hero/1.jpg"); }
+.hero-item:nth-child(2) { background-image: url("../img/hero/2.jpg"); }
+.hero-content { margin: auto; }
+.hero-item.active, .single-testimonial.active { animation: reveal .42s ease-out; }
+.hero-item.active .hero-content > :nth-child(odd) { animation: arrive .8s ease-out; }
+.hero-item.active .hero-content > :nth-child(even) { animation: arrive .8s ease-out; --shift: 100px; }
+@keyframes reveal { from { opacity: .45; } }
+@keyframes arrive { from { transform: translateX(var(--shift, -100px)); } }
+
 /* Contact and footer */
 .footer-section { background-color: #242424; background-image: url("../img/bg/footer-bg.png"); }
 .footer-top { display: grid; grid-template-columns: 4fr 2fr 2fr 4fr; gap: 40px 24px; padding: 80px 0 90px; }
