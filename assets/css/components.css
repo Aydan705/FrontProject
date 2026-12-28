@@ -1,0 +1,159 @@
+/* Christ — Christmas Gift Shop by HasTech, adapted for this project */
+.section-title h2 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 28px;
+  color: #4d4d4d;
+  text-transform: capitalize;
+  margin: 0;
+  padding: 20px 0;
+  background-image: url("../img/section-title-bg.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+@media (max-width: 767px) {
+  .section-title h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 479px) {
+  .section-title h2 {
+    font-size: 24px;
+  }
+}
+
+.section-title p {
+  font-size: 17px;
+  line-height: 27px;
+  max-width: 710px;
+  margin: 20px auto auto;
+}
+
+.page-banner-section {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: 230px 0;
+}
+
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .page-banner-section {
+    padding: 150px 0;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1200px) {
+  .page-banner-section {
+    padding: 150px 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .page-banner-section {
+    padding: 120px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-banner-section {
+    padding: 100px 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .page-banner-section {
+    padding: 60px 0;
+  }
+}
+
+.page-banner-section .page-title h1 {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .page-banner-section .page-title h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 479px) {
+  .page-banner-section .page-title h1 {
+    font-size: 18px;
+  }
+}
+
+.footer-section {
+  background-position: right bottom;
+  background-repeat: no-repeat;
+}
+
+.footer-widget .widget-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  margin-top: 20px;
+  margin-bottom: 0;
+  padding-bottom: 23px;
+}
+
+@media (max-width: 767px) {
+  .footer-widget .widget-title {
+    margin-top: 0;
+  }
+}
+
+.footer-widget img {
+  margin-bottom: 22px;
+}
+
+.footer-widget p {
+  color: #e8e8e8;
+}
+
+.footer-widget ul li {
+  font-size: 13px;
+  line-height: 26px;
+  color: #e8e8e8;
+}
+
+.footer-widget ul li a {
+  display: block;
+}
+
+.footer-widget ul li a:hover {
+  margin-left: 6px;
+  color: #83a931;
+}
+
+.footer-widget ul li span {
+  font-weight: 700;
+  color: #ffffff;
+  width: 65px;
+  display: block;
+  float: left;
+}
+
+.footer-bottom {
+  padding: 13px 0;
+  border-top: 1px solid #454545;
+}
+
+.footer-bottom p {
+  font-size: 12px;
+  color: #ffffff;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.footer-bottom p a {
+  color: #83a931;
+}
