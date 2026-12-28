@@ -1,0 +1,57 @@
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-regular.ttf");
+    font-display: swap;
+}
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-bold.ttf");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-italic.ttf");
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: Lora;
+    src: url("../fonts/lora-bold-italic.ttf");
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    --red: #e11515;
+    --green: #83a931;
+    --ink: #4d4d4d;
+    --line: #dfe4ea;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 80px; }
+body {
+    margin: 0;
+    background: #eff2f5;
+    color: #7d7d7d;
+    font: 14px/24px Lora, Georgia, serif;
+}
+h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0 0 8px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+ul { list-style: none; padding: 0; margin: 0; }
+a, button, input, textarea { color: inherit; font: inherit; }
+a, button, input[type=submit] {
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: color .25s, background-color .25s, margin .25s;
+}
+button { padding: 0; background: transparent; border: none; }
+a:hover, button:hover { color: var(--green); }
+img { max-width: 100%; height: auto; vertical-align: middle; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.container { width: min(100% - 24px, 1146px); margin-inline: auto; }
