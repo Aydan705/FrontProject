@@ -168,6 +168,7 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
 .hero-item.active .hero-content > :nth-child(even) { animation: arrive .8s ease-out; --shift: 100px; }
 @keyframes reveal { from { opacity: .45; } }
 @keyframes arrive { from { transform: translateX(var(--shift, -100px)); } }
+.banners { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 120px; }
 
 /* Contact and footer */
 .footer-section { background-color: #242424; background-image: url("../img/bg/footer-bg.png"); }
