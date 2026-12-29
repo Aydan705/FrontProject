@@ -19,7 +19,7 @@ function renderCatalog() {
     grid.innerHTML = matches.map(product => `
         <article class="product" id="product-${product.id}" tabindex="-1">
             <div class="image">
-                <a class="img">
+                <a class="img" href="${detailsLink(product.id)}">
                     <img src="${productImage(product.id)}" alt="${product.name}" width="370" height="440">
                 </a>
                 <button class="wishlist" data-wish="${product.id}" aria-label="Save ${product.name}">
@@ -30,7 +30,7 @@ function renderCatalog() {
             <div class="content">
                 <div class="head">
                     <div class="title-category">
-                        <h3 class="title"><a>${product.name}</a></h3>
+                        <h3 class="title"><a href="${detailsLink(product.id)}">${product.name}</a></h3>
                         <a class="category" href="shop.html">Catalog</a>
                     </div>
                     <div class="price"><span>$${product.price}</span></div>
@@ -83,9 +83,9 @@ function renderMiniCart(cart) {
     const rows = cart.map((item, index) => {
         const product = productById(item.id);
         return `<div class="mini-item">
-            <a><img src="${productImage(item.id)}" alt="${product.name}"></a>
+            <a href="${detailsLink(item.id)}"><img src="${productImage(item.id)}" alt="${product.name}"></a>
             <div>
-                <a>${product.name}</a>
+                <a href="${detailsLink(item.id)}">${product.name}</a>
                 <p>${item.color} ${item.quantity} × ${money(product.price)}</p>
             </div>
             ${removeButton(index, product.name)}
@@ -114,8 +114,8 @@ function renderList(cart, wishlist) {
         const product = productById(item.id);
         const cells = [
             index + 1,
-            `<a><img src="${productImage(item.id)}" alt="${product.name}"></a>`,
-            `<a>${product.name}</a> ${item.color || ''}`,
+            `<a href="${detailsLink(item.id)}"><img src="${productImage(item.id)}" alt="${product.name}"></a>`,
+            `<a href="${detailsLink(item.id)}">${product.name}</a> ${item.color || ''}`,
             isCart ? quantityControl(item.quantity, index) : 'In Stock',
             money(product.price),
             isCart ? money(item.quantity * product.price) : `<button class="shop-button" data-add="${item.id}">Add to Cart</button>`,

@@ -45,6 +45,7 @@ document.querySelector('#site-header').innerHTML = `
                     <button aria-label="Shop menu" aria-controls="shop-menu" aria-expanded="false">+</button>
                     <div class="submenu" id="shop-menu">
                         <a href="shop.html">Shop Page</a>
+                        <a href="product-details.html">Product Details</a>
                     </div>
                 </div>
                 <a href="index.html#about">About</a>
