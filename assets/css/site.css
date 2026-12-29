@@ -171,6 +171,8 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
 @keyframes arrive { from { transform: translateX(var(--shift, -100px)); } }
 .banners { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 120px; }
 .featured { padding: 100px 0 120px; }
+.testimonial-section { background: #e5e9ee url("../img/bg/testimonial.png") center / cover; padding: 100px 0 65px; }
+.testimonial-section .testimonial-slider { margin: auto; max-width: 816px; }
 
 /* Catalog, basket and saved items */
 .catalog, .list-page { padding: 120px 0; }
