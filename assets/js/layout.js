@@ -21,6 +21,9 @@ document.querySelector('#site-header').innerHTML = `
     <div class="container top-bar">
         <div class="social">${socialLinks(networks)}</div>
         <a class="brand" href="index.html">${logo}</a>
+        <div class="account">
+            <a href="wishlist.html">Wishlist</a>
+        </div>
     </div>
     <div class="nav-bar">
         <div class="container nav-row">
@@ -66,6 +69,7 @@ document.querySelector('footer').innerHTML = `
                 <ul>
                     <li><a href="index.html#about">About us</a></li>
                     <li><a href="shop.html">Shop</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
                     <li><a href="index.html#blog">Blog</a></li>
                     <li><a href="contact.html">Contact us</a></li>
                 </ul>

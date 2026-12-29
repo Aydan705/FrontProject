@@ -52,3 +52,44 @@ const money = amount => '$' + amount.toFixed(2);
 const colors = { Mint: '#51bd99', Green: '#83a931', Red: '#c8001e', Black: '#414141' };
 const page = document.body.dataset.page;
 const params = new URLSearchParams(location.search);
+
+function readList(key) {
+    try {
+        const items = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(items) ? items : [];
+    } catch {
+        return [];
+    }
+}
+
+function readWishlist() {
+    return readList('wishlist').filter(id => Number.isInteger(id) && productById(id));
+}
+
+let noticeTimer;
+function notify(message) {
+    const notice = document.querySelector('#notification');
+    notice.textContent = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.textContent = '', 2400);
+}
+
+function saveList(key, items) {
+    try {
+        localStorage.setItem(key, JSON.stringify(items));
+    } catch {
+        notify('Please enable browser storage to save your items.');
+        return false;
+    }
+    document.dispatchEvent(new Event('shoppingchange'));
+    return true;
+}
+
+function toggleWishlist(id) {
+    const wishlist = readWishlist();
+    const saved = wishlist.includes(id);
+    const updated = saved ? wishlist.filter(value => value !== id) : [...wishlist, id];
+    if (saveList('wishlist', updated)) {
+        notify(saved ? 'Removed from wishlist' : 'Added to wishlist');
+    }
+}

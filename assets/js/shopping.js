@@ -22,6 +22,9 @@ function renderCatalog() {
                 <a class="img">
                     <img src="${productImage(product.id)}" alt="${product.name}" width="370" height="440">
                 </a>
+                <button class="wishlist" data-wish="${product.id}" aria-label="Save ${product.name}">
+                    <i class="fa fa-heart-o"></i>
+                </button>
                 ${product.isNew ? '<span class="label">New</span>' : ''}
             </div>
             <div class="content">
@@ -56,4 +59,56 @@ function setupProductIndex() {
     selectLink();
 }
 
+function renderList(cart, wishlist) {
+    const list = document.querySelector('#list');
+    if (!list) return;
+
+    const entries = wishlist.map(id => ({ id }));
+    if (!entries.length) {
+        list.innerHTML = `<p>Your ${page} is empty.</p>`;
+        return;
+    }
+    const columns = ['#', 'Image', 'Product Name', 'Stock Status',
+        'Price', 'Remove'];
+
+    const rows = entries.map((item, index) => {
+        const product = productById(item.id);
+        const cells = [
+            index + 1,
+            `<a><img src="${productImage(item.id)}" alt="${product.name}"></a>`,
+            `<a>${product.name}</a> ${item.color || ''}`,
+            'In Stock',
+            money(product.price),
+                `<button data-wish="${item.id}" aria-label="Remove ${product.name} from wishlist"><i class="fa fa-trash-o"></i></button>`
+        ];
+        return '<tr>' + cells.map((cell, i) => `<td data-label="${columns[i]}">${cell}</td>`).join('') + '</tr>';
+    });
+    list.innerHTML = `<table>
+        <thead><tr>${columns.map(label => `<th>${label}</th>`).join('')}</tr></thead>
+        <tbody>${rows.join('')}</tbody>
+    </table>`;
+}
+
+function refreshShopping() {
+    const wishlist = readWishlist();
+    renderList([], wishlist);
+    document.querySelectorAll('.wishlist, #save').forEach(button => {
+        const saved = wishlist.includes(Number(button.dataset.wish));
+        button.setAttribute('aria-pressed', String(saved));
+        const icon = button.querySelector('i');
+        if (icon.classList.contains('fa')) icon.className = saved ? 'fa fa-heart' : 'fa fa-heart-o';
+        else icon.className = saved ? 'ion-ios-heart' : 'ion-ios-heart-outline';
+    });
+}
+
+document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const { wish, add, step, remove } = button.dataset;
+    if (wish) toggleWishlist(Number(wish));
+});
+document.addEventListener('shoppingchange', refreshShopping);
+window.addEventListener('storage', refreshShopping);
+window.addEventListener('pageshow', refreshShopping);
 renderCatalog();
+refreshShopping();

@@ -192,6 +192,28 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
 .product .image .wishlist[aria-pressed=true] { background: var(--green); }
 .product .img img { height: auto; }
 .product .head { display: flow-root; }
+.shop-button {
+    background: var(--ink);
+    color: white;
+    padding: 6px 23px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+.shop-button:hover, #site-header .shop-button:hover { color: white; background-color: var(--green); }
+table { width: 100%; border-collapse: collapse; text-align: center; }
+td, th { border: 1px solid var(--line); padding: 15px; }
+th { text-transform: uppercase; font-size: 13px; }
+td img { width: 90px; }
+#list { margin-bottom: 30px; }
+#list .total { margin-left: auto; width: min(100%, 340px); font-size: 18px; }
+td button[data-remove], td button[data-wish] { font-size: 20px; padding: 5px; }
+.quantity { display: inline-flex; border: 1px solid #c1c7cf; border-radius: 4px; }
+.quantity button { width: 30px; height: 38px; font-size: 16px; }
+.quantity input { background: none; border: 0; width: 36px; text-align: center; appearance: textfield; }
+.quantity input::-webkit-inner-spin-button { appearance: none; }
+
 /* Contact and footer */
 .contact-section { background: white; padding-top: 120px; }
 @media (min-width: 1200px) {
@@ -212,6 +234,19 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
     .banners, .contact-wrapper { grid-template-columns: 1fr; }
     .footer-top { grid-template-columns: 2fr 1fr 1fr; }
     .footer-widget:last-child { grid-column: 1 / -1; }
+    .list-page table, .list-page tbody { display: block; }
+    .list-page thead, .list-page td:first-child { display: none; }
+    .list-page tr { display: block; border: 1px solid var(--line); margin-bottom: 18px; }
+    .list-page td {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+    }
+    .list-page td::before { content: attr(data-label); font-weight: bold; }
 }
 
 @media (max-width: 767px) {
