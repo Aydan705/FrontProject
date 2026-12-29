@@ -173,6 +173,11 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
 .featured { padding: 100px 0 120px; }
 .testimonial-section { background: #e5e9ee url("../img/bg/testimonial.png") center / cover; padding: 100px 0 65px; }
 .testimonial-section .testimonial-slider { margin: auto; max-width: 816px; }
+.newsletter { padding: 100px 0 120px; text-align: center; }
+.newsletter .section-title { margin-bottom: 55px; }
+.newsletter [role=status], .contact-form [role=status] { margin-top: 14px; }
+[role=status]:empty { display: none; }
+#blog { background: #e5e9ee; padding: 100px 0 120px; }
 
 /* Catalog, basket and saved items */
 .catalog, .list-page { padding: 120px 0; }
