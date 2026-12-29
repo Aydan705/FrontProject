@@ -62,6 +62,14 @@ function readList(key) {
     }
 }
 
+function readCart() {
+    return readList('cart').filter(item =>
+        item && Number.isInteger(item.id) && productById(item.id) &&
+        Number.isSafeInteger(item.quantity) && item.quantity > 0 &&
+        (item.color === '' || Object.hasOwn(colors, item.color))
+    );
+}
+
 function readWishlist() {
     return readList('wishlist').filter(id => Number.isInteger(id) && productById(id));
 }
@@ -91,5 +99,18 @@ function toggleWishlist(id) {
     const updated = saved ? wishlist.filter(value => value !== id) : [...wishlist, id];
     if (saveList('wishlist', updated)) {
         notify(saved ? 'Removed from wishlist' : 'Added to wishlist');
+    }
+}
+
+function addToCart(id, quantity = 1, color = '') {
+    const cart = readCart();
+    const item = cart.find(entry => entry.id === id && entry.color === color);
+    if (item) {
+        item.quantity += quantity;
+    } else {
+        cart.push({ id, quantity, color });
+    }
+    if (saveList('cart', cart)) {
+        notify(`${productById(id).name} added to cart`);
     }
 }

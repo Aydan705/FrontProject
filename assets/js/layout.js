@@ -22,7 +22,16 @@ document.querySelector('#site-header').innerHTML = `
         <div class="social">${socialLinks(networks)}</div>
         <a class="brand" href="index.html">${logo}</a>
         <div class="account">
+            <button aria-controls="account-links" aria-expanded="false">My Account</button>
+            <div class="popup" id="account-links" hidden>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
             <a href="wishlist.html">Wishlist</a>
+            <button class="basket" aria-label="Shopping cart" aria-controls="mini-cart" aria-expanded="false">
+                <i class="fa fa-shopping-cart"></i><span id="count">0</span>
+            </button>
+            <div class="popup" id="mini-cart" hidden></div>
         </div>
     </div>
     <div class="nav-bar">
@@ -39,6 +48,14 @@ document.querySelector('#site-header').innerHTML = `
                     </div>
                 </div>
                 <a href="index.html#about">About</a>
+                <div class="dropdown">
+                    <a href="cart.html">Pages</a>
+                    <button aria-label="Pages menu" aria-controls="pages-menu" aria-expanded="false">+</button>
+                    <div class="submenu" id="pages-menu">
+                        <a href="cart.html">Cart</a>
+                        <a href="wishlist.html">Wishlist</a>
+                    </div>
+                </div>
                 <a href="index.html#blog">Blog</a>
                 <a href="contact.html">Contact</a>
             </nav>
@@ -69,6 +86,7 @@ document.querySelector('footer').innerHTML = `
                 <ul>
                     <li><a href="index.html#about">About us</a></li>
                     <li><a href="shop.html">Shop</a></li>
+                    <li><a href="cart.html">Shopping cart</a></li>
                     <li><a href="wishlist.html">Wishlist</a></li>
                     <li><a href="index.html#blog">Blog</a></li>
                     <li><a href="contact.html">Contact us</a></li>
