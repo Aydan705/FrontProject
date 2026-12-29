@@ -89,6 +89,123 @@
   }
 }
 
+.product .image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.product .image .img {
+  display: flex;
+}
+
+.product .image .img img {
+  width: 100%;
+}
+
+.product .image .wishlist {
+  position: absolute;
+  border: none;
+  overflow: hidden;
+  left: 25px;
+  top: 20px;
+  border-radius: 50%;
+  background-color: #4d4d4d;
+  color: #ffffff;
+  display: block;
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  z-index: 9;
+}
+
+.product .image .wishlist:hover {
+  background-color: #83a931;
+  color: #ffffff;
+}
+
+.product .image .wishlist i {
+  font-size: 16px;
+  display: block;
+  line-height: 42px;
+}
+
+.product .image .label {
+  position: absolute;
+  right: 30px;
+  color: #83a931;
+  border-bottom: 1px solid #83a931;
+  font-size: 14px;
+  text-transform: capitalize;
+  display: block;
+  top: 33px;
+  line-height: 12px;
+  padding-bottom: 3px;
+}
+
+.product .content {
+  padding-top: 21px;
+}
+
+.product .content .head {
+  margin-bottom: 20px;
+}
+
+.product .content .head .title-category .title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  margin-bottom: 0;
+}
+
+.product .content .head .title-category .title a {
+  display: block;
+}
+
+.product .content .head .title-category .title a:hover {
+  color: #83a931;
+}
+
+.product .content .head .title-category .category {
+  display: block;
+  line-height: 20px;
+  font-size: 14px;
+  color: #7d7d7d;
+}
+
+.product .content .head .title-category .category:hover {
+  color: #83a931;
+}
+
+.product .content .head .price {
+  padding-top: 5px;
+}
+
+.product .content .head .price span {
+  color: #4d4d4d;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  display: block;
+  float: left;
+}
+
+.product .content .action-button button {
+  background-color: #4d4d4d;
+  color: #ffffff;
+  height: 36px;
+  line-height: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 6px 23px;
+  border-radius: 5px;
+}
+
+.product .content .action-button button:hover {
+  background-color: #83a931;
+}
+
 .footer-section {
   background-position: right bottom;
   background-repeat: no-repeat;
