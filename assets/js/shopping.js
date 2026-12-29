@@ -4,7 +4,19 @@ function renderCatalog() {
     const grid = document.querySelector('#products');
     if (!grid) return;
 
-    grid.innerHTML = products.map(product => `
+    const query = page === 'shop' ? (params.get('q') || '').trim().toLowerCase() : '';
+    const matches = products.filter(product => product.name.toLowerCase().includes(query));
+    if (query) {
+        const summary = document.querySelector('#search-result');
+        summary.hidden = false;
+        summary.textContent = `${matches.length} results for “${query}” • `;
+        const clear = document.createElement('a');
+        clear.href = 'shop.html';
+        clear.textContent = 'Show all products';
+        summary.append(clear);
+    }
+
+    grid.innerHTML = matches.map(product => `
         <article class="product" id="product-${product.id}" tabindex="-1">
             <div class="image">
                 <a class="img">
@@ -16,12 +28,32 @@ function renderCatalog() {
                 <div class="head">
                     <div class="title-category">
                         <h3 class="title"><a>${product.name}</a></h3>
-                        <a class="category">Catalog</a>
+                        <a class="category" href="shop.html">Catalog</a>
                     </div>
                     <div class="price"><span>$${product.price}</span></div>
                 </div>
             </div>
         </article>`).join('');
+
+    if (page === 'shop' && !query) setupProductIndex();
+}
+
+function setupProductIndex() {
+    const nav = document.querySelector('.product-index');
+    nav.hidden = false;
+    nav.innerHTML = products.map(product =>
+        `<a href="#product-${product.id}" title="${product.name}">${product.id}</a>`
+    ).join('') + '<a class="next" aria-label="Next product"><i class="fa fa-angle-right"></i></a>';
+
+    function selectLink() {
+        const links = [...nav.querySelectorAll('a:not(.next)')];
+        const current = links.find(link => link.hash === location.hash) || links[0];
+        links.forEach(link => link.classList.toggle('current', link === current));
+        const next = (links.indexOf(current) + 1) % links.length;
+        nav.querySelector('.next').href = links[next].hash;
+    }
+    window.addEventListener('hashchange', selectLink);
+    selectLink();
 }
 
 renderCatalog();

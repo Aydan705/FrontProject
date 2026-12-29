@@ -28,8 +28,22 @@ document.querySelector('#site-header').innerHTML = `
             <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="ion-navicon"></i></button>
             <nav id="menu" aria-label="Main">
                 <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="shop.html">Shop</a>
+                    <button aria-label="Shop menu" aria-controls="shop-menu" aria-expanded="false">+</button>
+                    <div class="submenu" id="shop-menu">
+                        <a href="shop.html">Shop Page</a>
+                    </div>
+                </div>
                 <a href="index.html#about">About</a>
             </nav>
+            <button class="search-toggle" aria-label="Search" aria-expanded="false" aria-controls="search">
+                <i class="ion-ios-search-strong"></i>
+            </button>
+            <form id="search" role="search" action="shop.html" hidden>
+                <input type="search" name="q" placeholder="Search..." aria-label="Search products" required>
+                <button aria-label="Submit search"><i class="ion-ios-search-strong"></i></button>
+            </form>
         </div>
     </div>
     <a class="to-top" href="#site-header" aria-label="Back to top" hidden><i class="fa fa-angle-up"></i></a>`;
@@ -49,11 +63,17 @@ document.querySelector('footer').innerHTML = `
                 <h2 class="widget-title">Information</h2>
                 <ul>
                     <li><a href="index.html#about">About us</a></li>
+                    <li><a href="shop.html">Shop</a></li>
                 </ul>
             </div>
             <div class="footer-widget">
                 <h2 class="widget-title">Categories</h2>
                 <ul>
+                    <li><a href="shop.html?q=cap">Costumes</a></li>
+                    <li><a href="shop.html?q=candle">Candles</a></li>
+                    <li><a href="shop.html?q=doll">Dolls</a></li>
+                    <li><a href="shop.html?q=tree">Christmas Trees</a></li>
+                    <li><a href="shop.html">Decorations</a></li>
                 </ul>
             </div>
             <div class="footer-widget">

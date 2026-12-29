@@ -57,6 +57,7 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
 .container { width: min(100% - 24px, 1146px); margin-inline: auto; }
 .section-title, .page-title { text-align: center; }
 .section-title { margin-bottom: 60px; }
+.page-banner-section { background-image: url("../img/bg/page-banner.jpg"); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px 24px; }
 
 /* Header and navigation */
