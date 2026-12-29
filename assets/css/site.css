@@ -193,6 +193,13 @@ img { max-width: 100%; height: auto; vertical-align: middle; }
 .product .img img { height: auto; }
 .product .head { display: flow-root; }
 /* Contact and footer */
+.contact-section { background: white; padding-top: 120px; }
+@media (min-width: 1200px) {
+    .contact-section .container { max-width: 951px; }
+}
+.contact-wrapper { display: grid; grid-template-columns: 5fr 7fr; }
+.contact-form { position: relative; }
+#contact-map { display: block; border: 0; background: #e5e9ee; }
 .footer-section { background-color: #242424; background-image: url("../img/bg/footer-bg.png"); }
 .footer-top { display: grid; grid-template-columns: 4fr 2fr 2fr 4fr; gap: 40px 24px; padding: 80px 0 90px; }
 .footer-widget { min-width: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us | Christ Christmas Gift Shop</title>
+    <link rel="icon" href="assets/img/favicon.ico">
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/ionicons.min.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/contact.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script defer src="assets/js/store.js"></script>
+    <script defer src="assets/js/layout.js"></script>
+    <script defer src="assets/js/shopping.js"></script>
+    <script defer src="assets/js/contact.js"></script>
+</head>
+<body data-page="contact">
+    <header id="site-header"></header>
+    <main>
+        <section class="page-banner-section">
+            <div class="page-title"><h1>Contact Us</h1></div>
+        </section>
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h2 class="title">Contact Info</h2>
+                        <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
+                        <ul>
+                            <li><span>Address:</span>House 09, Road 3, Dhaka</li>
+                            <li><span>Email:</span><a href="mailto:christ@email.com">christ@email.com</a></li>
+                            <li><span>Phone:</span><a href="tel:+9985478565">+99 854 785 65</a></li>
+                        </ul>
+                        <div class="contact-social"></div>
+                    </div>
+                    <div class="contact-form">
+                        <h2 class="title">Send Your Message</h2>
+                        <form id="contact-form">
+                            <input type="text" name="name" placeholder="Your Name" aria-label="Your name" required maxlength="80" pattern=".*\S.*">
+                            <input type="email" name="email" placeholder="Your Email" aria-label="Your email" required>
+                            <textarea name="message" placeholder="Your Message" aria-label="Your message" required maxlength="1200"></textarea>
+                            <input type="submit" value="Submit">
+                        </form>
+                        <p role="status"></p>
+                    </div>
+                </div>
+            </div>
+            <iframe id="contact-map" loading="lazy" title="Dhaka, Bangladesh" src="https://www.google.com/maps?q=Road+3+Dhaka+Bangladesh&amp;z=14&amp;output=embed"></iframe>
+        </section>
+    </main>
+    <footer class="footer-section"></footer>
+    <div id="notification" role="status"></div>
+</body>
+</html>

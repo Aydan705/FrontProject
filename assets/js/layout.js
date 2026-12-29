@@ -37,6 +37,7 @@ document.querySelector('#site-header').innerHTML = `
                 </div>
                 <a href="index.html#about">About</a>
                 <a href="index.html#blog">Blog</a>
+                <a href="contact.html">Contact</a>
             </nav>
             <button class="search-toggle" aria-label="Search" aria-expanded="false" aria-controls="search">
                 <i class="ion-ios-search-strong"></i>
@@ -66,6 +67,7 @@ document.querySelector('footer').innerHTML = `
                     <li><a href="index.html#about">About us</a></li>
                     <li><a href="shop.html">Shop</a></li>
                     <li><a href="index.html#blog">Blog</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
                 </ul>
             </div>
             <div class="footer-widget">
